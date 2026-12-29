@@ -59,7 +59,7 @@ init python:
 
 
 screen vocab_game():
-    add "images/comp_check_1.png"
+    add "images/comp check 1.png"
 
 
     draggroup:

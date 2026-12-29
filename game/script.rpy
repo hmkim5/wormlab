@@ -31,7 +31,8 @@ transform right_dimmed:
 
 #lock in, diva
 label start:
-    call screen vocab_game
+    #call screen vocab_game
+    #call screen prologue_worm_id_game
 
     scene bg lab general
     "The soft hum of equipment feels like white noise."
@@ -247,7 +248,6 @@ label uni_scene:
             $ interest = "something other than STEM"
     hide hain
     show hain pleased
-    h "Nice!"
 
     if interest in ["art", "humanities", "business", "something other than STEM"]:
         h "Oh how awesome!"
@@ -401,12 +401,12 @@ label hain_intro_scene:
 
         "Hain shuffles the petri plate from the incubator onto the microscope stage, trying to get something into focus."
 
-        show plate_generic at right
+        show plate generic
 
         "She crouches as she peers into the lenses, absentmindedly nudging a chair in front of the microscope with her feet."
         "With her hands she messes with the coarse focus knob and then the fine focus knob."
 
-        hide plate_generic
+        hide plate generic
         show hain celebrate
         h "There you are, worms!"
 
@@ -414,34 +414,48 @@ label hain_intro_scene:
         h "[player_name], take a look!"
 
         hide hain
-        hide plate_generic
-        show elegans_plate at right
-
-        #insert worm photo!
+        hide plate generic
+        show elegans plate
+    
         h "These are {i}C. elegans{/i}, or {i}Carnorhabditis elegans{/i}. They’re a kind of small, transparent roundworm, or nematode."
-        h "Do you see where their heads are?"
+        h "These worms use their pharynx to pump bacteria into their intestine and out of their anus. Do you see where their heads are?"
 
-        hide elegans_plate
+        hide elegans plate
 
-        #INSERT TID CLICK WORM HEAD AND TAIL (new background)
         label head_and_tail_learn:
-            pass
+            call screen prologue_worm_id_game
 
+        show hain ponder
         h "What do you notice about their tails?"
 
-        show hain explain at dimmed
+        hide hain
+        show elegans plate
+
+        "[player_name] uses the knobs on the microscope to adjust the focus. Slowly but surely, the worms came into view."
 
         label tail_guess:
             menu:
                 "Some of them have a little fan.":
                     jump tail_guess_correct
+
                 "I don't notice anything.":
                     hide hain
                     show hain explain
-                    h "I didn't notice anythign at first too. Some of them have different looking tails."
+                    h "I didn't notice anythign at first too."
+                    hide hain
+                    show elegans plate
+                    h "Some of them have different looking tails."
                     jump tail_guess
+
                 "Which end is the tail again?":
                     jump head_and_tail_learn
+                    show hain explain
+                    h "That's a {i}C. elegans{/i} that can self-fertilize, so it has a long, thin tail."
+                    hide hain
+                    show elegans plate
+                    h "Some of the other worms have a different tail."
+                    jump tail_guess
+                    
 
             label tail_guess_correct:
                 hide hain
@@ -450,13 +464,12 @@ label hain_intro_scene:
     
         hide hain
         show hain idea
-
         h "Here, let me swap out the plates. I want to show you a different {i}Caenorhabditis{/i} species."
-        show hain idea at dimmed
 
-        #INSERT NEW PLATE
+        hide hain
+        show remanei plate
 
-        show remanei_plate at right
+        "[player_name] takes a minute to closely observe the worms on the petri plate."
 
         #PNC
         menu:
@@ -468,7 +481,8 @@ label hain_intro_scene:
                 h "Yes!"
                 pass
         
-        hide remanei_plate
+        hide remanei plate
+        hide hain
         show hain explain
         h "These are {i}C. remanei{/i}. {i}C. elegans{/i} females can self-fertilize, or produce offspring by themselves."
         h "{i}C. remanei{/i} need both male and female worms in order to create offspring."
