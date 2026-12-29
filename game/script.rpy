@@ -12,6 +12,8 @@ default p_possessive_obj = "theirs" # possessive object : theirs..
 default p_verb = "are"        # is/are
 default p_verb_contract = "'re" # this can't be the simplest way to do this
 
+define config.automatic_images_strip = ["_"]
+
 default interest = "other"
 
 transform dimmed:
@@ -29,9 +31,11 @@ transform right_dimmed:
 
 #lock in, diva
 label start:
+    call screen vocab_game
+
     scene bg lab general
     "The soft hum of equipment feels like white noise."
-    "Early in the morning, rays of sun shine through the window screen and the whole place feels a little magical."
+    "It’s early in the morning. Rays of sun shine through the window screen and the whole place feels a little magical."
     "With a flip of the light switch, the lab comes to life."
 
     show hain celebrate
@@ -40,11 +44,11 @@ label start:
     hide hain
     "Hain is the first person in lab today."
     "It’s quiet and there’s a comforting calm in the ambience of it all."
-    "Then, the door opens and..."
+    "Then, the door opens."
 
     show hain pleased
-    h "Oh, hi there! You must be the lab's new undergraduate researcher!"
-    h "What's your name again?"
+    h "Hi there! You must be the Worm Lab's new undergraduate researcher!"
+    h "What's your name?"
 
     show hain pleased at dimmed
     python:
@@ -82,20 +86,20 @@ show hain idea
 h "Nice to meet you, [player_name]!"
 
 show hain introduce
-h "My name's Hain! My pronouns are she/her, and I'm an undergraduate researcher in the Worm Lab!"
+h "My name's Hain! My pronouns are she/her, and I'm an undergraduate researcher in the Worm Lab."
 
 show hain ponder
 h "It's pretty early in the morning so there's not a lot of people here yet."
-h "Usually it's pretty lively here! There's around twenty people in our lab."
+h "I love my lab. Everyone's so kind and talented! I look up to them a lot."
 
 show hain pleased
 h "It feels like we're all one big family."
 
 show hain explain
-h "I was actually just about to run an experiment."
+h "Great timing, actually. I was actually just about to run an experiment."
 
 show hain idea
-h "Since you're here early too, you're welcome to come watch!"
+h "Since you're here early too, you're welcome to join!"
 
 show hain idea at dimmed
 menu:
@@ -106,16 +110,21 @@ menu:
 
 hide hain
 show hain proud
-h "Awesome!"
+h "Super exciting!"
 
 show hain explain
 h "Glad you can join me."
 
 show hain idea
 h "It’s totally normal for things to look or feel unfamiliar, so if there’s anything confusing, feel free to ask questions!"
+h "I remember feeling like there were so many things to keep track of all at once when I started in lab. Lots of practice and asking questions helped me get more comfortable!"
+
+hide hain
+"Hain puts on a pair of gloves and pulls out her lab notebook, flipping open to a page marked 'genetic crosses'."
 
 show hain pleased
-h "If you’re curious about my perspective on what it’s like being a university student, being an undergraduate researcher, or even what it’s like being me, don’t be afraid to ask!"
+h "If there happens to be anything you're curious about, feel free to ask!"
+h "Even if it's something like my perspective on what it's like being a university student, undergraduate researcher, or any of my hobbies, I'd love to chat."
 
 #who is hain? segment
 label prologue_question_scene:
@@ -149,13 +158,18 @@ label uni_scene:
     h "Oh, I love that question!"
 
     show hain think
-    h "I just finished my first year at university, and it's been a blast!"
-    h "So, I guess..."
+    h "I just finished my first year at university."
+    h "It's been such a meaningful experience, and I'm grateful to have met so many supportive people along the way."
 
     show hain introduce
-    h "I'm a second year now!"
+    h "I'm a second year now."
+    h "Being able to explore everything that I'm passionate about during my first year helped me build a direction that I want to take my interests this year."
+    
+    show hain explain
+    h "I love science, art, and education. Since starting university, I've been able to pursue all three of my favorite things all at once!"
 
     show hain idea
+    h "It's been fun getting to combine my interests while studying what I love."
     h "Do you want to try and guess my major?"
 
     hide hain
@@ -167,27 +181,23 @@ label uni_scene:
         default guessed_neuro = False
 
         menu:
-            "Biomedical engineering":
+            "Art":
                 $ guessed_bme = True
                 hide hain
                 show hain introduce
-                h "Not quite! But it was brave of you to take a chance at it."
+                h "Oh, nice guess!"
+                h "Illustration is my favorite way to tell a story, and I think it's a really powerful tool for science education as well."
+                h "I study something different though."
                 show hain introduce at dimmed
                 jump major_guess
 
-            "Human physiology":
-                $ guessed_hyphy = True
-                hide hain
-                show hain introduce
-                h "Not quite! But it was brave of you to take a chance at it."
-                show hain introduce at dimmed
-                jump major_guess
-
-            "Neuroscience":
+            "Education":
                 $ guessed_neuro = True
                 hide hain
                 show hain introduce
-                h "Not quite! But it was brave of you to take a chance at it."
+                h "Close! I'm definitely passionate about education."
+                h "Some of my most meaningful teaching experiences have been creating my original curricula and teaching them in the classroom in front of students."
+                h "Such an increidble experience! I study something different though."
                 show hain introduce at dimmed
                 jump major_guess
 
@@ -200,30 +210,30 @@ label uni_scene:
             h "You got it!"
 
     show hain idea
-    h "I'm a biochemistry major with a minor in bioengineering."
+    h "I'm a biochemistry student in my second year of university."
 
     show hain ponder
-    h "It sounds like a lot of jargon, but it basically means that I get to take lots of biology, chemistry, and bioengineering classes alongside my electives!"
-
-    show hain proud
-    h "Last year, I got to take an elective where we spent a whole term analyzing the meaning behind different colors."
+    h "The classes that are the most relevant to my major that I take are general chemistry, organic chemistry, biology, biochemistry, and a little bit of physical chemistry."
+    h "I also take elective classes that can range from STEM (Science, Technology, Engineering, and Math) to classes about social sciences and humanities."
 
     show hain idea
-    h "I even got to take a class where we learned how to incorporate art into STEM curriculum for K-8 students!"
+    h "Last year, I took class where we learned how to create STEAM (STEM + Art) curricula for K-12 students!"
 
     hide hain
-    "(Fun fact, this is what inspired real-life Hain to make this game!)"
+    "(Fun fact, this class is part of what inspired real-life Hain to make this game!)"
 
-    show hain pleased
-    h "You don't have to be a biochemistry major to work in the Worm Lab, though."
+    p "Do I need to be a biochemistry major to do research in the Worm Lab?"
 
     show hain explain
-    h "Regardless of what you major in, as long as you're inspired to seek answers to scientific questions, you're more than qualified!"
+    h "A lot of our undergraduate researchers study disciplines like biology, neuroscience, and biochemsitry."
+    h "But, regardless of what you choose to study in university, as long as you're inspired to seek answers to scientific questions, you're more than qualified!"
     h "What about you? What kinds of fields of study interest you the most?"
 
-    show hain explain at dimmed
+    p "Hmm..."
+    p "As of now, I think I want to study something related to..."
+
     menu:
-        "STEM (Science, Technology, Engineering, and Math)":
+        "Science":
             $ interest = "STEM"
         "Art":
             $ interest = "art"
@@ -240,13 +250,15 @@ label uni_scene:
     h "Nice!"
 
     if interest in ["art", "humanities", "business", "something other than STEM"]:
-        h "It's awesome that you're exploring science alongside your interests!"
+        h "Oh how awesome!"
+        h "Doing research in the Worm Lab could be a great way of exploring science alongside your interests."
     else:
         h "You're in the perfect place."
     
     hide hain
     "Hain walks over to a table and takes the scope cover off of the microscope."
-    "She flips the switch on, and puts on gloves as she moves to a smaller room in the back of the lab with a row of incubators."
+    "She flips the switch on and she moves to a smaller room in the back of the lab with a row of incubators."
+    "[player_name] follows, looking around at the equipment."
     "Opening the one marked '25 degrees Celsius', she pulls out two petri plates."
 
     if ask_uni == True and ask_ugr == True and ask_hain == True:
@@ -266,65 +278,73 @@ label ugr_scene:
     h "I've always wanted to do research."
 
     show hain explain
-    h "It was actually my one big goal for freshman year of university: get into a lab."
-    h "It sounds daunting, but I was lucky enough to nab an interview to start working as an undergraduate lab technician during my first term."
+    h "It was actually my one big goal for my first year of university: get into a lab."
+    h "It could have sounded daunting at first, but I think my excitement about going from high school to university to do what I love gave me an extra energy boost."
+    h "I interviewed to start working as an undergraduate lab technicain during my first term."
 
     show hain cry
     h "If I was given the chance to start over, I wouldn't change a thing."
 
     show hain cry at dimmed
-    p "What does an undergraduate lab technician do?"
-    p "Is it different from being an undergraduate researcher?"
+    menu:
+        "What does an undergraduate lab technician do?":
+            pass
+        "Is it different from being an undergraduate researcher?":
+            pass
 
     hide hain
     show hain proud
     h "Great question!"
 
     show hain explain
-    h "Most labs only have undergraduate researcher positions."
+    h "The Worm Lab has a lot of wetlab researchers."
+    h "That basically means that a lot of direct, hands on work with organisms, chemicals, and lab equipment, go into our experiments."
+    h "Since our lab works with small worms called {i}'C. elegans'{/i}, we use a lot of petri plates with special media that the worms live on."
 
     show hain ponder
-    h "But, our lab is bigger, so I get paid to help make all the petri plates and reagents that get shared by everyone in lab."
-    
-    show hain explain
-    h "I do research for credit."
-    h "Typically, research for undergraduates is on a volunteer basis, funded through fellowships, or sometimes even paid."
+    h "I spent most of my first year getting paid to help make all the petri plates and reagents that get shared by everyone in lab."
+    h "Here's a little bit of what that looks like!"
 
-    show hain think
-    h "My path to research was surprisingly linear."
+    #remove speech gradient and insert background illust
 
     show hain introduce
-    h "While I'd be making plates, I'd ask folks in lab what they were working on at the moment."
-    h "I'd go to our weekly lab meetings and hear presentations from our lab members."
-    
-    show hain proud
-    h "Oh, the joy that I'd feel whenever I was able to recognize a word from their presentation that I'd heard from our conversations!"
-
-    show hain ponder
-    h "I think that my curiosity for the science that's going on in our lab was the biggest indicator that I was interested in research."
+    h "While I'd be making plates in the lab space, I'd ask other scientists what they were working on at the moment."
+    h "I'd go to our weekly lab meetings and hear presentations from our people who would share about their projects and get feedback from other lab members."
 
     show hain proud
     h "After almost a year of working as a technician and connecting with people in lab, I'd built up a reputation as a curious, hard-working, undergraduate with a passion for the lab's science."
 
     show hain explain
-    h "My dream for freshman year of university was to start running my own experiments."
     h "By now, I'd worked up the courage to ask the lab's PI, or primary investigator (the head of the lab) about whether it would be possible for me to learn some lab skills that would put me in the driver's seat."
 
     show hain surprised
     h "You should have seen the shock on my face when he said that he and our lab manager had been talking about connecting me with a lab mentor to start doing research."
 
+    show hain explain
+    h "Around the spring of my first year, I got the opportunity to start working with a mentor, helping with her research while I learned how to run molecular biology experiments."
+    h "I learned lots of fundamental wetlab skills and got to see how scientists iterate and troubleshoot on a daily basis."
+    h "I got to see and experience both the exciting successes and how to decide on next steps after failures."
+
+    h "Typically, research for undergraduates is on a volunteer basis, funded through fellowships, or sometimes even paid."
+
+    show hain celebrate
+    h "This year, I was able to get funding through a year-long university fellowship to take charge on my own independent research project in the Worm Lab!"
+
+    show hain ponder
+    h "I think that my curiosity for the science that's going on in our lab was the biggest indicator that I was interested in research."
+
     show hain celebrate
     h "It's been absolutely awesome!"
 
-    show hain introduce
-    h "Over the summer, I've been learning some foundational skills to be able to run experiments in the lab."
-    h "I've just started working on my personal project, but when I was learning new skills from scratch, I was mostly helping my lab mentor with her projecs."
-    h "Now I've got my own project!"
-
     show hain idea
-    h "But you'll get to hear more about that soon!"
+    h "But you'll get to hear more about that soon, if you're interested."
 
-    jump prologue_question_scene
+    if ask_uni == True and ask_ugr == True and ask_hain == True:
+        jump science_start_scene
+    if ask_uni == True or ask_ugr == True or ask_hain == True:
+        show hain introduce
+        "Is there anything else that you're curious about?"
+        jump prologue_question_scene
 
 label hain_intro_scene:
     show hain cry
@@ -338,7 +358,7 @@ label hain_intro_scene:
     h "Ah. How about this?"
 
     show hain introduce
-    h "I'm a scientist-artist."
+    h "I'm a scientist-educator."
     h "I'm also a storyteller at heart."
 
     show hain celebrate
@@ -355,113 +375,198 @@ label hain_intro_scene:
 
     show hain pleased
     h "Oh, I know!"
+
+    hide hain
+    show lulu
+
     h "I absolutely adore my orange cat, Lulu!"
     h "He's an absolute angel. Here's a picture."
 
-    #insert picture of lulu
+    hide lulu
+    show hain pleased
 
-    h "I also play the flute, I love to read, and I love mint chocolate ice cream. Shocker, huh?"
+    h "I also play the flute, I love to read, and I love mint chocolate ice cream!"
+
+    if ask_uni == True and ask_ugr == True and ask_hain == True:
+        jump science_start_scene
+    if ask_uni == True or ask_ugr == True or ask_hain == True:
+        show hain introduce
+        "Is there anything else that you're curious about?"
+        jump prologue_question_scene
 
     #SKIP TO THE SCIENCE
 
     label science_start_scene: 
         hide hain
 
-        "Hain shuffles the petri plate on the microscope stage, trying to get something into focus."
-        "She's crouching as she peers into the lenses, absentmindedly nudging a chair in front of the microscope with her feet as she gets the thing info focus."
-        "After a bit of messing with the ocular lenses, she stands up straight with a smile."
+        "Hain shuffles the petri plate from the incubator onto the microscope stage, trying to get something into focus."
+
+        show plate_generic at right
+
+        "She crouches as she peers into the lenses, absentmindedly nudging a chair in front of the microscope with her feet."
+        "With her hands she messes with the coarse focus knob and then the fine focus knob."
+
+        hide plate_generic
+        show hain celebrate
+        h "There you are, worms!"
 
         show hain explain
-        h "Why don't you take a look?"
+        h "[player_name], take a look!"
+
+        hide hain
+        hide plate_generic
+        show elegans_plate at right
 
         #insert worm photo!
+        h "These are {i}C. elegans{/i}, or {i}Carnorhabditis elegans{/i}. They’re a kind of small, transparent roundworm, or nematode."
+        h "Do you see where their heads are?"
 
-        h "These are {i}C. elegans{/i}. Most people know them as nematodes!"
-        h "They're little transparent roundworms that look a little something like this."
+        hide elegans_plate
 
-        h "The head is right around here."
-        h "Their vulva is right around here. When they lay eggs, they come out of here!"
-        h "Their tail is around here."
-        h "They nautrally life on rotting fruit and in dirt. Anywhere that there's bacteria for them to eat..."
+        #INSERT TID CLICK WORM HEAD AND TAIL (new background)
+        label head_and_tail_learn:
+            pass
 
-        h "The adults grow to be around 1 millimeter long, and they only life for around 2-3 weeks."
-        h "They've got 100,000,000 nucleotides of DNA in their entire genome, and guess what?"
+        h "What do you notice about their tails?"
 
-        h "{i}C. elegans{/i} are the first multicellular organism to have its entire genome sequenced in 1998 by John Sulston and his friends over at the Wellcome Sanger Institute."
+        show hain explain at dimmed
 
-        h "Even now, there are efforts to sequence the entire genomes of 959 different {i}Caenorhabditis{/i} species (an homage to the fact that there are 959 cells in an adult female {i}C. elegans{/i})."
-        h "{i}Caenorhabditis{/i} is what the {i}C.{/i} stands for in {i}C. elegans!{/i} {i}Caenorhabditis{/i} are basically the bigger category, or genus, that different species, like {i}elegans{/i} are a part of."
-        h "As of 2026, over 300 of these genomes have been sequenced!"
+        label tail_guess:
+            menu:
+                "Some of them have a little fan.":
+                    jump tail_guess_correct
+                "I don't notice anything.":
+                    hide hain
+                    show hain explain
+                    h "I didn't notice anythign at first too. Some of them have different looking tails."
+                    jump tail_guess
+                "Which end is the tail again?":
+                    jump head_and_tail_learn
 
-        w "Are you talking about me?"
+            label tail_guess_correct:
+                hide hain
+                show hain celebrate
+                h "Yes! The worms with the little fan on their tails are the male worms."
+    
+        hide hain
+        show hain idea
 
-        "[player_name] had just learned about how these worms are only about a millimeter long!"
-        "[p_subject!c]'d only briefly caught the cloud of mist in the corner of their eye."
-        "With comical caution, [p_subject] turned around to see the {i}C. elegans{/i} [p_subject]'d heard so much about."
-        "Only..."
-        "This worm was roughly the size of a toddler."
+        h "Here, let me swap out the plates. I want to show you a different {i}Caenorhabditis{/i} species."
+        show hain idea at dimmed
 
-        #scene worm surprise
+        #INSERT NEW PLATE
 
-        h "Who...I've never..."
+        show remanei_plate at right
 
+        #PNC
         menu:
-            "So, this isn't normal?":
+            "This looks...exactly like the plate I just saw.":
                 pass
-            "That's awesome!":
-                pass
-            "I knew that space aliens were real.":
+            "There's more males on this plate.":
+                hide hain
+                show hain celebrate
+                h "Yes!"
                 pass
         
-        w "Hi, I'm Wormy!"
+        hide remanei_plate
+        show hain explain
+        h "These are {i}C. remanei{/i}. {i}C. elegans{/i} females can self-fertilize, or produce offspring by themselves."
+        h "{i}C. remanei{/i} need both male and female worms in order to create offspring."
+        h "Because of this {i}C. remanei{/i} usually have a ratio of males to females that's closer to 50/50. Males are more rare for {i}C. elegans{/i} because of this self-fertilization."
 
-        w "I'm a close relative of {i}C. elegans, C. remanei!{/i}"
-        w "I'll be handling the worm facts for our experiment today."
+        show hain pleased
+        h "For our experiemnt, we'll be using {i}C. remanei{/i}, but I like to just call them worms."
 
-        menu:
-            "I still don't understand...":
+        show hain introduce
+        h "If you ever get curious about anything, feel free to ask. I'll do my best to answer."
+
+        show hain pleased
+        h "If I don't know off the top of my head, we can research together!"
+
+        label prologue_question_scene_2:
+            default ask_why_worms_prologue = False
+            default ask_RFP_prologue = False
+            default ask_Lon_prologue = False
+
+            show hain pleased at dimmed
+
+            menu:
+                "Why these worms?" if not ask_why_worms_prologue:
+                    $ ask_why_worms_prologue = True
+                    hide hain
+                    jump worm_genome_intro
+                "Can you make them glow?" if not ask_RFP_prologue:
+                    $ ask_RFP_prologue = True
+                    hide hain
+                    jump RFP_intro
+                "Can you make them longer?" if not ask_Lon_prologue:
+                    $ ask_Lon_prologue
+                    hide hain
+                    jump Lon_intro
+                "I'm ready to learn about the experiment!" if ask_why_worms_prologue or ask_RFP_prologue or ask_Lon_prologue:
+                    hide hain
+                    jump prologue_end
+
+            label worm_genome_intro:
                 pass
+
+            label RFP_intro:
+                pass
+
+            label Lon_intro:
+                pass
+
+            label prologue_end:
+                pass
+
+        show hain surprised
+        h "Oh!"
+
+        show hain ponder
+        h "I have class soon, so I've gotta run."
+
+        show hain think
+        h "If you plan on showing up around this time tomorrow, we can continue our experiment."
+
+        show hain think at dimmed
+
+        #PNC
+        menu:
             "Sounds good!":
                 pass
-            "Are you from Mars?":
-                pass
-            
-        w "{i}C. elegans{/i} are mostly hermaphrodites (worms with both male and female reproductive organs)."
-        w "The hermaphrodites can reproduce on their own. This is called selfing. Males are usually more rare."
-        w "{i}C. remanei{/i} want both male worms and female worms to reproduce."
-        w "Any idea why that might be?"
-
-        # LAB NOTEBOOK
-
-        menu:
-            "We want genetic diversity?":
-                pass
-            "We want offspring with genetic material from two parents?":
+            "I'll be there.":
                 pass
         
-        w "Right!"
-        w "For our experiment, we want baby worms from two different parents, rather than baby worms from the same worm."
-        w "Like you said, if we want a worm with traits from two different worms, not having to worry about the worms selfing would make the process simpler."
-        w "So, for the purposes of our experiment, we'll be using {i}C. remanei{/i}."
+        hide hain
+        show hain celebrate
+        h "Awesome! I'll see you then!"
 
+        hide hain
+        "Just then, from a cloud of mist in front of [player_name], a worm appeared. Except..."
+
+        #PNC
         menu:
-            "That makes sense.":
-                "[player_name] turns to Hain."
-                p "This is all cool science, but why do we do it in the first place?"
+            "That worm is the size of a toddler!":
                 pass
-            "That's so interesting!":
-                "[player_name] turns to Hain."
-                p "I'm curious. What inspires people to do this kind of science?"
+            "Am I dreaming...?":
                 pass
-
-        h "That's a great question!"
-        h "Of course everyone has their own answers, and you're already heard a little bit of mine."
-        h "Hopefully this little experiment will help you explore that your 'why science' could be too!"
-
-        h "Well, that was quite a bit of exposition, wasn't it?"
-        h "Here, come sit in this chair and adjust the microscope focus to your liking. Let's do some science!"
-
         
+        "[player_name] blinked in an attempt to make sense of it. Roughly the size of a cat, this worm looked exactly like {i}C. remanei{/i} if not for its size and the two eyes on its head."
+
+        show hain surprised at right
+        h "Who...I've never..."
+
+        show wormy happy at left
+        w "Hi, I'm Wormy!"
+
+        #INSERT DAY 1 DONE SCREEN
+
+        #NOTEBOOK BACKGROUND
+
+        "At the library, [player_name] opened [p_possessive] notebook and sketched out what [p_subject] learned."
+
+        #REFLECTION 1
+
 
 
         
